@@ -1,0 +1,7 @@
+output/
+__pycache__/
+.env
+models/kokoro-v1.0.onnx
+models/voices-v1.0.bin
+*.part
+models/free_engine/

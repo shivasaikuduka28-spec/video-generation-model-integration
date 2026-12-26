@@ -1,0 +1,106 @@
+{
+  "video": {
+    "fal_model": "fal-ai/bytedance/seedance/v1/pro/fast/text-to-video",
+    "model_args": {
+      "duration": "5",
+      "aspect_ratio": "9:16",
+      "resolution": "1080p"
+    },
+    "prompt_style": "Cinematic dark luxury aesthetic, moody low-key lighting, deep shadows, black and gold color grade, slow motion, anamorphic 35mm film look, shallow depth of field, no text, no logos, vertical 9:16"
+  },
+  "edit": {
+    "max_seconds": 60,
+    "grade": "dark",
+    "handle": "@yourhandle",
+    "quote_start": 0.4,
+    "quote_size": 74,
+    "quote_wrap": 24,
+    "quote_font": "",
+    "hook_seconds": 3.5,
+    "font_size": 72,
+    "wrap_chars": 22,
+    "font": "",
+    "default_music": "music/dark1.mp3",
+    "music_volume": 0.7
+  },
+  "instagram": {
+    "graph_version": "v25.0"
+  },
+  "talk": {
+    "engine": "free",
+    "engines": {
+      "free": {
+        "free": true,
+        "usd_per_second": 0,
+        "max_seconds": 60
+      },
+      "best": {
+        "model": "heygen/avatar-6/image-to-video",
+        "usd_per_second": 0.1,
+        "max_seconds": 60,
+        "people_only": true,
+        "prompt_field": "motion_prompt",
+        "args": {
+          "resolution": "1080p"
+        }
+      },
+      "budget": {
+        "model": "heygen/avatar-6/turbo/image-to-video",
+        "usd_per_second": 0.05,
+        "max_seconds": 60,
+        "people_only": true,
+        "prompt_field": "motion_prompt",
+        "args": {
+          "resolution": "1080p"
+        }
+      },
+      "omnihuman": {
+        "model": "bytedance/omnihuman/v2",
+        "usd_per_second": 0.105,
+        "max_seconds": 300,
+        "people_only": true,
+        "prompt_field": "prompt",
+        "args": {}
+      },
+      "pets": {
+        "model": "fal-ai/kling-video/ai-avatar/v2/standard",
+        "usd_per_second": 0.0562,
+        "max_seconds": 60,
+        "prompt_field": "prompt",
+        "args": {}
+      }
+    },
+    "engine_for_pets": "pets",
+    "acting": "Speaks straight to the camera with calm, confident intensity. Natural blinking, small head movements, relaxed shoulders, subtle breathing. Steady camera, realistic skin and lighting.",
+    "max_seconds": 30,
+    "voice": "deep",
+    "voices": {
+      "deep": "natural:mentor",
+      "british": "natural:british",
+      "warm": "natural:warm",
+      "energetic": "natural:energetic",
+      "woman": "natural:narrator",
+      "british-woman": "natural:british-woman"
+    },
+    "voice_models": {
+      "eleven": {
+        "model": "fal-ai/elevenlabs/tts/eleven-v3",
+        "text_field": "text",
+        "args": {
+          "stability": 0.5
+        }
+      }
+    },
+    "speed": 0.95,
+    "line_pause": 0.35,
+    "grade": "natural",
+    "music_volume": 0.14,
+    "caption_style": {
+      "font": "Inter ExtraBold",
+      "size": 84,
+      "words": 4,
+      "letters": 20,
+      "from_bottom": 520
+    }
+  }
+}

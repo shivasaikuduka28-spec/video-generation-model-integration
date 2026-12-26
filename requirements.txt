@@ -1,0 +1,18 @@
+# Exact versions, as tested, so an update elsewhere cannot break your bot.
+requests==2.34.2
+
+# Talking photos
+fal-client==1.1.1
+numpy==2.5.5
+opencv-python-headless==5.1.0.95
+pillow==13.0.0
+pillow-heif==1.9.0
+kokoro-onnx==0.6.1
+soundfile==0.14.0
+tokenizers==0.23.3
+pocketsphinx==5.1.1
+
+# The free talking engine
+onnx==1.24.0
+onnxruntime==1.32.0
+openvino==2026.5.1

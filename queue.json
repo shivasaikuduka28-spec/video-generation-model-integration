@@ -1,0 +1,180 @@
+{
+  "posts": [
+    {
+      "id": "01-master-of-himself",
+      "status": "pending",
+      "prompts": [
+        "A man in a tailored black suit walking away from camera down a rain-soaked city street at night, neon reflections on wet asphalt, seen from behind",
+        "Close-up of a hand adjusting a cufflink on a crisp white shirt sleeve, dim warm light",
+        "Silhouette of a man standing at a floor-to-ceiling penthouse window overlooking a glowing city skyline at night"
+      ],
+      "quote": ["No man is free", "who is not master of himself."],
+      "author": "Epictetus",
+      "caption": "Freedom isn't money. It's control. Control your mind, your time, your impulses. Follow for daily discipline.",
+      "hashtags": ["stoicism", "discipline", "mindset", "selfmastery", "stoic", "motivation", "successmindset"]
+    },
+    {
+      "id": "02-move-in-silence",
+      "status": "pending",
+      "prompts": [
+        "A sleek black luxury sedan gliding slowly through an empty underground parking garage, headlights cutting through haze",
+        "Close-up of a chess hand moving a black king piece on a marble chessboard, dramatic side light, dark background",
+        "A man in a dark overcoat walking alone across an empty plaza at dusk, long shadow, wide shot from behind"
+      ],
+      "quote": ["Work in silence.", "Let your results", "make the noise."],
+      "caption": "Nobody needs to know the plan. They'll see the outcome. Save this for the days you want to announce everything.",
+      "hashtags": ["moveinsilence", "mindset", "discipline", "motivation", "grind", "successquotes", "wealthmindset"]
+    },
+    {
+      "id": "03-short-life",
+      "status": "pending",
+      "prompts": [
+        "Extreme close-up of a luxury mechanical wristwatch movement, gears turning, golden light glinting off metal, black background",
+        "An hourglass on a dark wooden desk, sand slowly falling, single candle beside it, deep shadows",
+        "A man in a black turtleneck looking out over a misty mountain valley at sunrise, back to camera"
+      ],
+      "quote": ["It is not that we have", "a short time to live,", "but that we waste", "much of it."],
+      "author": "Seneca",
+      "caption": "You don't lack time. You lack priorities. What will you stop wasting today?",
+      "hashtags": ["seneca", "stoicism", "timeismoney", "discipline", "mindset", "productivity", "stoic"]
+    },
+    {
+      "id": "04-rich-vs-wealthy",
+      "status": "pending",
+      "prompts": [
+        "Private jet on a wet runway at night, stairs lowered, cabin lights glowing warm, light mist",
+        "Close-up of a man's polished black leather shoes stepping onto airplane stairs, slow motion",
+        "Interior of a dim luxury private jet cabin with cream leather seats and city lights passing through the window"
+      ],
+      "quote": ["Rich is a number.", "Wealthy is a way", "of thinking."],
+      "caption": "Money follows the mind that's ready to keep it. Build the thinking first. Follow for more.",
+      "hashtags": ["wealthmindset", "millionairemindset", "luxury", "mindset", "success", "motivation", "financialfreedom"]
+    },
+    {
+      "id": "05-be-one",
+      "status": "pending",
+      "prompts": [
+        "A marble bust of a Roman emperor in a dark museum hall, a single beam of light falling across its face, slow push-in",
+        "Dust particles floating in a shaft of light inside an ancient stone corridor",
+        "A man in a dark suit walking slowly past classical marble columns at night, seen from behind"
+      ],
+      "quote": ["Waste no more time", "arguing what a good man", "should be. Be one."],
+      "author": "Marcus Aurelius",
+      "caption": "Stop debating. Start being. Tag someone who needs to hear this.",
+      "hashtags": ["marcusaurelius", "stoicism", "meditations", "discipline", "stoic", "mindset", "selfimprovement"]
+    },
+    {
+      "id": "06-discipline-choice",
+      "status": "pending",
+      "prompts": [
+        "A boxer wrapping his hands in a dark empty gym before dawn, single overhead light, sweat glistening",
+        "Slow motion of a heavy punching bag swinging after a powerful hit, dust in the light beam",
+        "A man running alone up stone stairs in a city at dawn, blue hour, seen from behind"
+      ],
+      "quote": ["Discipline is choosing", "what you want most", "over what you want now."],
+      "caption": "Every day you pick: the comfort of now, or the life you want later. Save this.",
+      "hashtags": ["discipline", "motivation", "gymmotivation", "mindset", "nevergiveup", "hardwork", "selfdiscipline"]
+    },
+    {
+      "id": "07-imagination",
+      "status": "pending",
+      "prompts": [
+        "Storm clouds rolling over a dark ocean at night, lightning flashing in the distance, wide shot",
+        "A man in a black coat standing calmly on a cliff edge facing a stormy sea, wind moving his coat, seen from behind",
+        "The storm breaking apart to reveal golden sunlight over calm water"
+      ],
+      "quote": ["We suffer more often", "in imagination", "than in reality."],
+      "author": "Seneca",
+      "caption": "Most of what you fear will never happen. Act anyway.",
+      "hashtags": ["seneca", "stoicism", "overthinking", "mindset", "mentalhealth", "stoic", "motivation"]
+    },
+    {
+      "id": "08-blueprint",
+      "status": "pending",
+      "prompts": [
+        "Top-down shot of architectural blueprints spread on a dark desk, a hand placing a gold pen, warm lamp light",
+        "A glass skyscraper under construction at night, cranes lit, camera tilting up slowly",
+        "A man in a tailored suit standing on a rooftop at night looking down at the city, wind, seen from behind"
+      ],
+      "quote": ["They laughed at the plan.", "Now they ask", "for the blueprint."],
+      "caption": "Let them doubt. Doubt is free. Results aren't. Follow for daily mindset.",
+      "hashtags": ["entrepreneur", "mindset", "success", "motivation", "businessmindset", "hustle", "provethemwrong"]
+    },
+    {
+      "id": "09-demand-the-best",
+      "status": "pending",
+      "prompts": [
+        "A man in a dark room lit only by a laptop screen, working late, city lights outside the window, seen from behind",
+        "Close-up of a hand closing a leather notebook on a dark desk next to a black coffee cup, morning light",
+        "A man stepping out of a dark doorway into bright morning sunlight on a city street, seen from behind"
+      ],
+      "quote": ["How long will you wait", "before you demand", "the best for yourself?"],
+      "author": "Epictetus",
+      "caption": "Someday isn't a day of the week. Start now.",
+      "hashtags": ["epictetus", "stoicism", "motivation", "selfimprovement", "discipline", "stoic", "nowornever"]
+    },
+    {
+      "id": "10-comfort-zone",
+      "status": "pending",
+      "prompts": [
+        "A lone climber's silhouette on a jagged mountain ridge at sunrise, clouds below",
+        "Close-up of chalked hands gripping a rock edge, slow motion, dramatic light",
+        "A man reaching the summit of a dark mountain as the first golden sunlight hits him, seen from behind"
+      ],
+      "quote": ["Your comfort zone", "is a beautiful place.", "But nothing grows there."],
+      "caption": "Growth lives on the other side of uncomfortable. Go there today.",
+      "hashtags": ["comfortzone", "growthmindset", "motivation", "discipline", "mindset", "success", "selfimprovement"]
+    },
+    {
+      "id": "11-not-like-them",
+      "status": "pending",
+      "prompts": [
+        "A lion walking slowly through tall grass at dusk, golden backlight, slow motion",
+        "Close-up of a lion's calm eyes in the dark, single light source",
+        "A man in a black suit walking calmly through a crowd that blurs around him, slow motion, seen from behind"
+      ],
+      "quote": ["The best revenge", "is not to be", "like your enemy."],
+      "author": "Marcus Aurelius",
+      "caption": "Don't sink to their level. Rise above it, quietly.",
+      "hashtags": ["marcusaurelius", "stoicism", "stoic", "mindset", "selfcontrol", "discipline", "wisdom"]
+    },
+    {
+      "id": "12-what-you-would-be",
+      "status": "pending",
+      "prompts": [
+        "A man shaving at a dark marble sink before sunrise, single warm light, reflection in the mirror out of focus",
+        "Close-up of a hand buttoning a crisp black suit jacket, slow motion",
+        "A man walking out of a modern glass house at dawn toward a black car, seen from behind"
+      ],
+      "quote": ["First say to yourself", "what you would be.", "Then do what you have to do."],
+      "author": "Epictetus",
+      "caption": "Decide who you are. Then act like it every morning.",
+      "hashtags": ["epictetus", "stoicism", "identity", "discipline", "motivation", "morningroutine", "stoic"]
+    },
+    {
+      "id": "13-quiet-room",
+      "status": "pending",
+      "prompts": [
+        "A candle-lit study with old leather books and a dark wooden desk, smoke curling from a candle, slow push-in",
+        "Close-up of a hand turning the page of an old book, warm candle light, deep shadows",
+        "A man sitting alone in a dark leather armchair by a fireplace, reading, seen from the side in silhouette"
+      ],
+      "quote": ["Be the most", "dangerous person", "in a quiet room."],
+      "caption": "Read more. Talk less. Let your mind be your weapon.",
+      "hashtags": ["reading", "mindset", "selfimprovement", "stoicism", "knowledgeispower", "discipline", "motivation"]
+    },
+    {
+      "id": "14-right-and-true",
+      "status": "pending",
+      "prompts": [
+        "Slow motion of a heavy gold coin spinning on a black marble table, dramatic light",
+        "A man in a dark suit standing alone in a grand empty hall with tall windows, moonlight on the floor, seen from behind",
+        "Ocean waves crashing on black rocks at night, moonlight, slow motion"
+      ],
+      "quote": ["If it is not right,", "do not do it.", "If it is not true,", "do not say it."],
+      "author": "Marcus Aurelius",
+      "caption": "Two rules. A whole life of integrity. Save this one.",
+      "hashtags": ["marcusaurelius", "stoicism", "integrity", "stoic", "meditations", "wisdom", "mindset"]
+    }
+  ]
+}

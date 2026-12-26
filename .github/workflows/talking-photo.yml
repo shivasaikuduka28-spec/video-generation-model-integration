@@ -1,0 +1,107 @@
+name: Make a talking photo
+
+# Works from a phone: upload a picture to the photos folder, then
+# Actions -> Make a talking photo -> Run workflow, and fill in the form.
+on:
+  workflow_dispatch:
+    inputs:
+      photo:
+        description: "Photo name in the photos folder, e.g. me.jpg"
+        required: true
+      photo_of:
+        description: "Who is in it? me / permission = an adult who agreed / not_real = AI-made, art, pet"
+        type: choice
+        options: [me, permission, not_real]
+      script:
+        description: "What to say. Use | for a pause"
+        required: false
+      recording:
+        description: "OR your own voice: file name in the voices folder, e.g. note.m4a"
+        required: false
+      voice:
+        description: "Voice (ignored if you use a recording)"
+        type: choice
+        options: [deep, british, warm, energetic, woman, british-woman]
+      quality:
+        description: "free = no cost, but slow. preview = quick look, no mouth movement. Others cost money"
+        type: choice
+        options: [free, preview, budget, best, omnihuman]
+      look:
+        type: choice
+        options: [natural, dark]
+      caption:
+        description: "Instagram caption, with hashtags"
+        required: false
+      post:
+        description: "Post it to Instagram when it is ready"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  talk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350  # the free engine is slow on GitHub's computers
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+          cache: pip
+      - name: Keep the free voices between runs
+        uses: actions/cache@v6
+        with:
+          path: models/free_engine/voice
+          key: natural-voices-d21799b
+      - name: Keep the free engine between runs
+        if: inputs.quality == 'free'
+        uses: actions/cache@v6
+        with:
+          path: models/free_engine/*.onnx
+          key: free-engine-e4a2f60
+      - name: Bring back videos already paid for
+        uses: actions/cache/restore@v6
+        with:
+          path: output/**/paid_*
+          key: paid-${{ github.run_id }}
+          restore-keys: paid-
+      - name: Install tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-dejavu-core fonts-inter
+          pip install -q -r requirements.txt
+      - name: Make the video
+        # Form answers go through environment variables, so nothing typed there can run as a command.
+        env:
+          FAL_KEY: ${{ secrets.FAL_KEY }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          PHOTO: ${{ inputs.photo }}
+          PHOTO_OF: ${{ inputs.photo_of }}
+          SCRIPT: ${{ inputs.script }}
+          RECORDING: ${{ inputs.recording }}
+          VOICE: ${{ inputs.voice }}
+          QUALITY: ${{ inputs.quality }}
+          LOOK: ${{ inputs.look }}
+          CAPTION: ${{ inputs.caption }}
+          POST: ${{ inputs.post }}
+        run: |
+          args=(--id "form-talk" --photo "photos/$PHOTO" --photo-of "$PHOTO_OF" --script "$SCRIPT"
+                --voice "$VOICE" --grade "$LOOK" --caption "$CAPTION")
+          [ -n "$RECORDING" ] && args+=(--audio "voices/$RECORDING")
+          if [ "$QUALITY" = preview ]; then args+=(--dry-run); else args+=(--engine "$QUALITY"); fi
+          [ "$POST" = true ] && args+=(--post)
+          python reelbot.py talk "${args[@]}"
+      - name: Your video (download it from the bottom of this run's page)
+        uses: actions/upload-artifact@v6
+        with:
+          name: talking-photo
+          path: output/form-talk/reel.mp4
+          retention-days: 14
+      - name: Remember what was paid for
+        if: always()
+        uses: actions/cache/save@v6
+        with:
+          path: output/**/paid_*
+          key: paid-${{ github.run_id }}

@@ -1,0 +1,90 @@
+name: Post next reel
+
+on:
+  schedule:
+    # Every day at 13:17 UTC (change to your audience's best time).
+    - cron: "17 13 * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Dry run (stand-in visuals, no posting, no cost)"
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+
+concurrency: post-reel
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350  # talking photos made with the free engine are slow on GitHub's computers
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+          cache: pip
+      - name: Keep the free voices between runs
+        uses: actions/cache@v6
+        with:
+          path: models/free_engine/voice
+          key: natural-voices-d21799b
+      - name: Keep the free engine between runs
+        uses: actions/cache@v6
+        with:
+          path: models/free_engine/*.onnx
+          key: free-engine-e4a2f60
+      - name: Keep the simple voices between runs
+        uses: actions/cache@v6
+        with:
+          path: |
+            models/kokoro-v1.0.onnx
+            models/voices-v1.0.bin
+          key: kokoro-v1.0
+      - name: Bring back videos already paid for
+        uses: actions/cache/restore@v6
+        with:
+          path: output/**/paid_*
+          key: paid-${{ github.run_id }}
+          restore-keys: paid-
+      - name: Install tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-dejavu-core fonts-inter
+          pip install -q -r requirements.txt
+      - name: Make and post
+        env:
+          FAL_KEY: ${{ secrets.FAL_KEY }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = schedule ] && [ -z "$IG_ACCESS_TOKEN" ]; then
+            echo "::notice::Nothing to post yet. Add IG_ACCESS_TOKEN first; README.md explains how."
+          elif [ "$DRY_RUN" = true ]; then
+            python reelbot.py run --dry-run
+          else
+            python reelbot.py run
+          fi
+      - name: Keep the finished reel for 7 days
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: reel
+          path: output/*/reel.mp4
+          retention-days: 7
+          if-no-files-found: ignore
+      - name: Remember what was paid for
+        if: always()
+        uses: actions/cache/save@v6
+        with:
+          path: output/**/paid_*
+          key: paid-${{ github.run_id }}
+      - name: Save queue status
+        if: always()
+        run: |
+          git config user.name "reels-bot"
+          git config user.email "reels-bot@users.noreply.github.com"
+          git add queue.json
+          git diff --cached --quiet || (git commit -m "Update queue status" && git pull --rebase && git push)
