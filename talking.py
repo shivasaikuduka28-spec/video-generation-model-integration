@@ -8,7 +8,7 @@ import numpy as np
 import common
 import fal
 import photo as photos
-from common import (CONFIG, H, OUT, ROOT, W, Problem, duration, env, grade_filter, handle_filter,
+from common import (CONFIG, H, OUT, ROOT, W, Problem, duration, env, find_file, grade_filter, handle_filter,
                     log, run_ffmpeg, video_size)
 
 CFG = CONFIG["talk"]
@@ -95,9 +95,7 @@ def make_voice(item, workdir):
     raw = workdir / "voice_raw.audio"
     own = item.get("audio")
     if own:
-        src = ROOT / own
-        if not src.exists():
-            raise Problem(f"Recording not found: {own}. Put it in the voices folder.")
+        src = find_file(ROOT / own, "Recording")
         # Your own recording: remove rumble and hiss, and trim silence at both ends.
         trim = "silenceremove=start_periods=1:start_threshold=-42dB:start_silence=0.08"
         clean = f"highpass=f=70,afftdn=nr=12:nf=-35,{trim},areverse,{trim},areverse,"

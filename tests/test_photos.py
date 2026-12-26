@@ -1,4 +1,8 @@
 """Every kind of picture a phone can hold: python -m unittest discover tests"""
+import os
+import subprocess
+import sys
+
 from helpers import MONA, BotTest, common, reelbot, unittest
 
 import numpy as np
@@ -67,6 +71,21 @@ class Photos(BotTest):
                            "none.jpg": "not found"}.items():
             with self.assertRaisesRegex(common.Problem, text):
                 self.go(name)
+
+
+    def test_forgives_a_mistyped_name(self):
+        self.im.save(self.tmp / "IMG_2041.PNG")
+        self.assertEqual(self.go("img_2041.jpeg")["faces"], 1)
+        for name in ("a.png", "a.jpg"):
+            self.im.save(self.tmp / name)
+        with self.assertRaisesRegex(common.Problem, "Photo not found: a. .* has: .*IMG_2041.PNG, a.jpg, a.png"):
+            self.go("a")
+
+    def test_github_shows_the_reason_on_the_run_page(self):
+        r = subprocess.run([sys.executable, "reelbot.py", "check", "photos/nope.jpg"], cwd=common.ROOT,
+                           env=os.environ | {"GITHUB_ACTIONS": "true"}, capture_output=True, text=True)
+        self.assertEqual(r.returncode, 1)
+        self.assertRegex(r.stdout, r"(?m)^::error::Photo not found: nope.jpg. .* has: .*example-presenter.jpg")
 
 
 class QuoteReels(BotTest):

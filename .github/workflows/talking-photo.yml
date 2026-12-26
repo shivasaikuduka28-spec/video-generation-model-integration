@@ -8,13 +8,16 @@ on:
       photo:
         description: "Photo name in the photos folder, e.g. me.jpg"
         required: true
+        default: example-presenter.jpg
       photo_of:
         description: "Who is in it? me / permission = an adult who agreed / not_real = AI-made, art, pet"
         type: choice
         options: [me, permission, not_real]
+        default: not_real  # true for the example photo
       script:
         description: "What to say. Use | for a pause"
         required: false
+        default: "Work in silence. | Let your results speak."
       recording:
         description: "OR your own voice: file name in the voices folder, e.g. note.m4a"
         required: false
@@ -42,7 +45,7 @@ permissions:
 
 jobs:
   talk:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04  # the system the bot was tested on
     timeout-minutes: 350  # the free engine is slow on GitHub's computers
     steps:
       - uses: actions/checkout@v6
@@ -93,12 +96,19 @@ jobs:
           if [ "$QUALITY" = preview ]; then args+=(--dry-run); else args+=(--engine "$QUALITY"); fi
           [ "$POST" = true ] && args+=(--post)
           python reelbot.py talk "${args[@]}"
-      - name: Your video (download it from the bottom of this run's page)
-        uses: actions/upload-artifact@v6
+      - name: Your video
+        id: video
+        uses: actions/upload-artifact@v7
         with:
-          name: talking-photo
+          name: reel.mp4
           path: output/form-talk/reel.mp4
+          archive: false  # the plain video, so a phone can open it
+          overwrite: true
           retention-days: 14
+      - name: Show the link on this run's page
+        env:
+          LINK: ${{ steps.video.outputs.artifact-url }}
+        run: echo "## [▶ Your video is ready. Tap here to get it]($LINK)" >> "$GITHUB_STEP_SUMMARY"
       - name: Remember what was paid for
         if: always()
         uses: actions/cache/save@v6

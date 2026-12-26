@@ -31,6 +31,20 @@ def env(name):
     return val
 
 
+def find_file(path, what):
+    """The file at path. Forgives a wrong ending or capital letters, which are easy to mistype on a phone."""
+    path = Path(path)
+    if path.is_file():
+        return path
+    there = sorted(p for p in path.parent.glob("*") if p.is_file() and not p.name.startswith("."))
+    alike = [p for p in there if p.stem.lower() == path.stem.lower()]
+    if len(alike) != 1:
+        raise Problem(f"{what} not found: {path.name}. The {path.parent.name} folder has: "
+                      f"{', '.join(p.name for p in there) or 'nothing yet'}.")
+    log(f"  there is no {path.name}, so I am using {alike[0].name}")
+    return alike[0]
+
+
 def poll(fn, what, every=5, timeout=900):
     """Call fn() until it returns a non-None value."""
     start = time.time()

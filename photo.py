@@ -3,7 +3,7 @@
 Handles iPhone HEIC, WebP/AVIF/PNG/GIF, sideways photos, transparency, black-and-white, huge and
 tiny files, group shots, landscape shots, and pictures without a human face (pets, drawings).
 """
-from common import H, ROOT, W, Problem  # before cv2, because it quietens it
+from common import H, ROOT, W, Problem, find_file  # before cv2, because it quietens it
 
 import cv2
 import numpy as np
@@ -23,6 +23,7 @@ SURE = 0.8                            # human faces score 0.9+; pets and objects
 
 def load(path):
     """Open any picture as upright, solid RGB."""
+    path = find_file(path, "Photo")
     try:
         im = Image.open(path)
         im.draft("RGB", (MAX_SIDE, MAX_SIDE))  # decode huge JPEGs small, to save memory
@@ -37,8 +38,6 @@ def load(path):
             im = Image.fromarray(a.astype(np.uint8)).convert("RGB")
         else:
             im = im.convert("RGB")
-    except FileNotFoundError:
-        raise Problem(f"Photo not found: {path}. Put it in the photos folder and check the name.")
     except (UnidentifiedImageError, OSError) as e:
         raise Problem(f"Could not open {path} as a picture ({e}). Try sending it as JPG or PNG.")
     if min(im.size) < 64:

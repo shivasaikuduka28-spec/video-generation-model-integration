@@ -8,12 +8,17 @@ Makes 1080×1920 reels and posts them to Instagram through the official API. Two
 ## Talking photos
 
 ### From your phone
-1. Upload a picture to the `photos` folder of your GitHub repository (**Add file → Upload files**). In a public
-   repository everyone can see it, so first read [Public or private](#public-or-private).
-2. Open **Actions → Make a talking photo → Run workflow** and fill in the form.
-3. **quality: preview** takes a minute or two and shows the framing, voice and captions, without mouth movement.
-4. **quality: free** makes the real thing at no cost, but slowly. **budget** and **best** are quick and look better,
-   and cost money. The video is at the bottom of the run's page.
+**To try it:** open **[Make a talking photo](../../actions/workflows/talking-photo.yml)** in your phone's browser,
+signed in to GitHub. Tap **Run workflow**, then the green **Run workflow** button. The form is already filled in with
+an example. When the run is done, its page shows a link to the video.
+
+**With your own picture:**
+1. Upload it to the [photos folder](../../upload/main/photos). In a public repository everyone can see it, so first
+   read [Public or private](#public-or-private).
+2. Open the same form, and change the photo name, who is in it, and the words.
+3. **quality: free** makes the real thing at no cost, but slowly. **preview** takes a few minutes and shows the
+   framing, voice and captions, without mouth movement. **budget** and **best** are quick and look better, and cost
+   money.
 
 ### From a computer
 ```bash

@@ -18,7 +18,7 @@ concurrency: post-reel
 
 jobs:
   post:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04  # the system the bot was tested on
     timeout-minutes: 350  # talking photos made with the free engine are slow on GitHub's computers
     steps:
       - uses: actions/checkout@v6
@@ -69,10 +69,12 @@ jobs:
           fi
       - name: Keep the finished reel for 7 days
         if: always()
-        uses: actions/upload-artifact@v6
+        uses: actions/upload-artifact@v7
         with:
-          name: reel
+          name: reel.mp4
           path: output/*/reel.mp4
+          archive: false
+          overwrite: true
           retention-days: 7
           if-no-files-found: ignore
       - name: Remember what was paid for

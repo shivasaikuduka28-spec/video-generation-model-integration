@@ -22,6 +22,7 @@ import argparse
 import datetime as dt
 import hashlib
 import json
+import os
 import sys
 import textwrap
 
@@ -350,4 +351,6 @@ if __name__ == "__main__":
     try:
         main()
     except Problem as e:
+        if os.environ.get("GITHUB_ACTIONS"):  # show the reason on the run's page, not only in its log
+            print("::error::" + str(e).replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A"))
         sys.exit(f"Problem: {e}")
