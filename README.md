@@ -113,8 +113,8 @@ A 3-scene reel costs about $0.75 with the default model, Seedance 1.0 Pro Fast a
    you may use on Instagram in `music/` and set `edit.default_music`. Under a talking photo the music is turned down
    automatically. Instagram's trending sounds cannot be added through the API.
 
-**Actions → Post next reel** posts the first `pending` item every day at 13:17 UTC. It does nothing until you add
-`IG_ACCESS_TOKEN`; from then on it posts at that time every day. Change the `cron` line in
+**Actions → Post next reel** posts the first `pending` item once a day. It is set for 13:17 UTC, but GitHub can start
+it hours late and may skip a day when it is busy. It does nothing until you add `IG_ACCESS_TOKEN`. Change the `cron` line in
 `.github/workflows/post-reel.yml` for another time. Posts are then marked `posted`, or `failed` with the reason.
 
 **Every 50 days**, renew the Instagram token, which lasts 60 days, and update the GitHub secret:

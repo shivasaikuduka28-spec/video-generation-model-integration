@@ -2,7 +2,7 @@ name: Post next reel
 
 on:
   schedule:
-    # Every day at 13:17 UTC (change to your audience's best time).
+    # Set for 13:17 UTC every day, but GitHub can start it late. Change it to your audience's best time.
     - cron: "17 13 * * *"
   workflow_dispatch:
     inputs:
